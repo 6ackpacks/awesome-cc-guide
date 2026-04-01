@@ -1,52 +1,58 @@
-# Claude Code 架构解析 - 知识体系导航
+# Claude Code 架构解析 - 目录与导航
 
-> 基于 claw-code 项目（Claude Code 的 Python 重写）的深度分析
-> 原始项目：1902 个 TypeScript 文件 → Python 清洁室重写
+## 笔记索引
 
----
-
-## 知识笔记索引
-
-### 架构总览
-- [五层分层架构](./01-five-layer-architecture.md) — 从 CLI 到持久化的完整分层设计
-- [启动引导流程](./02-bootstrap-flow.md) — 七阶段 Bootstrap 流程详解
-
-### 核心系统
-- [提示词路由与查询引擎](./03-prompt-routing.md) — 查询三层结构与路由匹配算法
-- [工具系统生态](./04-tool-ecosystem.md) — 922 个工具的四层管理哲学
-- [命令系统与注册表](./05-command-registry.md) — 命令图、执行注册表、统一调度
-
-### 工程编排
-- [快照驱动移植模式](./06-snapshot-driven-porting.md) — JSON 快照作为新旧系统契约
-- [不可变数据与类型安全](./07-immutable-data.md) — frozen dataclass 设计哲学
-- [权限与安全体系](./08-permission-security.md) — 门控初始化、权限前置、三层过滤
-
-### 状态管理
-- [三层会话存储](./09-session-storage.md) — TranscriptStore / SessionStore / HistoryLog
-- [成本追踪与可观测性](./10-cost-tracking.md) — CostTracker、事件流、审计日志
-
-### 扩展与生态
-- [插件/钩子/技能三层扩展](./11-plugin-hook-skill.md) — Plugins / Hooks / Skills 体系
-- [远程执行与桥接架构](./12-remote-bridge.md) — 五种运行时模式与 Bridge 层
-
-### 实践指南
-- [十大工程启示与实战案例](./13-engineering-insights.md) — 可复用到实际开发的模式
-- [设计模式速查表](./14-design-patterns.md) — 项目中使用的 7 大设计模式
+| 编号 | 主题 | 核心关注点 |
+|------|------|-----------|
+| [目录与导航](./00-index.md) | 本文件 | 全局索引与概念速查 |
+| [系统提示词架构](./01-system-prompt.md) | System Prompt 六大模块 | 身份定义、工具清单、行为规范、安全红线、输出风格、记忆指令 |
+| [工具系统设计](./02-tool-system.md) | 工具 JSON Schema 与完整清单 | 每个工具的定义结构、关键约束、隐式优先级规则 |
+| [Agent Loop 循环机制](./03-agent-loop.md) | 核心运行循环 | tool_use 驱动的 while 循环、多轮示例、并行调用 |
+| [CLAUDE.md 项目记忆](./04-claude-md.md) | 项目级持久记忆 | 位置优先级、最佳实践、有无对比 |
 
 ---
 
-## 关键概念速查
+## 待扩展主题
 
-| 概念 | 所在笔记 | 一句话解释 |
-|------|---------|-----------|
-| 快照驱动移植 | [第 06 章](./06-snapshot-driven-porting.md) | 不翻译代码，用 JSON 快照捕获元数据再重建 |
-| frozen dataclass | [第 07 章](./07-immutable-data.md) | 不可变数据结构，天然线程安全 |
-| 门控初始化 | [第 08 章](./08-permission-security.md) | 非信任环境自动禁用高权限模块 |
-| 三维过滤 | [第 04 章](./04-tool-ecosystem.md) | simple_mode → MCP → 权限，动态裁剪工具集 |
-| 事件流 | [第 10 章](./10-cost-tracking.md) | Generator yield 事件字典，实时推送 |
-| 一致性审计 | [第 06 章](./06-snapshot-driven-porting.md) | parity_audit.py 自动对比移植进度 |
-| 占位符模块 | [第 06 章](./06-snapshot-driven-porting.md) | 先建包结构后填充实现，渐进式开发 |
+以下主题可在后续笔记中深入展开：
+
+- **Memory 系统** - `~/.claude/CLAUDE.md` 全局记忆 vs 项目级 vs 目录级，三层记忆合并机制
+- **上下文管理** - 1M token 窗口的利用策略，自动摘要与上下文压缩
+- **权限模型** - `allowedTools` / `blockedTools` 配置，权限提示的触发条件
+- **沙箱安全** - macOS Seatbelt sandbox、Linux Docker sandbox、网络隔离策略
+- **Skills 系统** - `/commit`、`/review-pr` 等斜杠命令的加载与执行机制
+- **Hooks 机制** - `PreToolUse` / `PostToolUse` / `Notification` 等生命周期钩子
+- **MCP (Model Context Protocol)** - 外部工具服务器的集成协议与配置
+- **子代理 (Sub-agent)** - `Agent` 工具与 `TaskCreate` 的多代理协作模式
+- **搭建 Agent 指南** - 基于 Claude Code SDK 构建自定义 Agent 的实践
+- **设计模式速查** - Claude Code 中反复出现的架构模式总结
 
 ---
 
-*数据来源：https://github.com/instructkr/claw-code*
+## 关键概念速查表
+
+| 概念 | 一句话解释 |
+|------|-----------|
+| **Agent Loop** | `while stop_reason == "tool_use"` 的核心循环，模型自主决定调用工具直到任务完成 |
+| **System Prompt** | 注入给模型的指令集，定义身份、能力边界、行为规范，用户不可见 |
+| **Tool (工具)** | 以 JSON Schema 定义的函数，模型通过结构化输出调用，由宿主程序执行 |
+| **CLAUDE.md** | 项目根目录的记忆文件，每次会话自动加载，提供项目上下文 |
+| **MCP** | Model Context Protocol，允许外部进程向 Claude Code 注册自定义工具 |
+| **Skills** | 斜杠命令触发的预定义工作流，如 `/commit` 自动完成 git 提交 |
+| **Hooks** | 生命周期钩子，在工具调用前后执行自定义脚本 |
+| **Sandbox** | 沙箱隔离机制，限制文件系统访问和网络请求，防止意外破坏 |
+| **stop_reason** | API 返回字段，`tool_use` 表示模型想调用工具，`end_turn` 表示对话结束 |
+| **NEVER 规则** | System Prompt 中的硬性禁令，如"绝不跳过 git hooks"、"绝不 force push main" |
+| **allowedTools** | 权限配置，白名单模式指定模型可以使用的工具集合 |
+| **Sub-agent** | 通过 Agent/TaskCreate 工具派生的子任务代理，拥有独立上下文 |
+
+---
+
+## 阅读建议
+
+1. 先读 [系统提示词架构](./01-system-prompt.md)，理解 Claude Code 的"大脑如何被初始化"
+2. 再读 [工具系统设计](./02-tool-system.md)，理解"它能做什么"
+3. 然后 [Agent Loop 循环机制](./03-agent-loop.md)，理解"它如何自主行动"
+4. 最后 [CLAUDE.md 项目记忆](./04-claude-md.md)，理解"如何让它记住你的项目"
+
+*相关笔记：[系统提示词架构](./01-system-prompt.md) | [工具系统设计](./02-tool-system.md) | [Agent Loop 循环机制](./03-agent-loop.md) | [CLAUDE.md 项目记忆](./04-claude-md.md)*

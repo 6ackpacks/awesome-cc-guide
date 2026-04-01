@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'Claude Code 架构解析',
-  description: '基于 claw-code 项目的深度架构分析',
+  description: '深入理解 AI 编程助手的工程设计',
   lang: 'zh-CN',
   base: '/awesome-cc-guide/',
   lastUpdated: true,
@@ -14,11 +14,10 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '架构总览', link: '/01-five-layer-architecture' },
+      { text: '开始阅读', link: '/01-system-prompt' },
       {
         text: '关于',
         items: [
-          { text: '数据来源', link: 'https://github.com/instructkr/claw-code' },
           { text: 'GitHub', link: 'https://github.com/6ackpacks/awesome-cc-guide' },
         ],
       },
@@ -32,47 +31,42 @@ export default defineConfig({
         ],
       },
       {
-        text: '架构总览',
+        text: '核心架构',
         items: [
-          { text: '五层分层架构', link: '/01-five-layer-architecture' },
-          { text: '启动引导流程', link: '/02-bootstrap-flow' },
+          { text: '系统提示词架构', link: '/01-system-prompt' },
+          { text: '工具系统设计', link: '/02-tool-system' },
+          { text: 'Agent Loop 循环机制', link: '/03-agent-loop' },
         ],
       },
       {
-        text: '核心系统',
+        text: '记忆与上下文',
         items: [
-          { text: '提示词路由与查询引擎', link: '/03-prompt-routing' },
-          { text: '工具系统生态', link: '/04-tool-ecosystem' },
-          { text: '命令系统与注册表', link: '/05-command-registry' },
+          { text: 'CLAUDE.md 项目记忆', link: '/04-claude-md' },
+          { text: 'Memory 持久记忆系统', link: '/05-memory-system' },
+          { text: '上下文管理与压缩', link: '/06-context-management' },
         ],
       },
       {
-        text: '工程编排',
+        text: '安全体系',
         items: [
-          { text: '快照驱动移植模式', link: '/06-snapshot-driven-porting' },
-          { text: '不可变数据与类型安全', link: '/07-immutable-data' },
-          { text: '权限与安全体系', link: '/08-permission-security' },
+          { text: '权限与安全模型', link: '/07-permission-security' },
+          { text: '沙箱与执行安全', link: '/08-sandbox-security' },
         ],
       },
       {
-        text: '状态管理',
+        text: '扩展机制',
         items: [
-          { text: '三层会话存储', link: '/09-session-storage' },
-          { text: '成本追踪与可观测性', link: '/10-cost-tracking' },
+          { text: 'Skills 技能系统', link: '/09-skills' },
+          { text: 'Hooks 钩子系统', link: '/10-hooks' },
+          { text: 'MCP 协议集成', link: '/11-mcp' },
         ],
       },
       {
-        text: '扩展与生态',
+        text: '高级主题',
         items: [
-          { text: '插件/钩子/技能三层扩展', link: '/11-plugin-hook-skill' },
-          { text: '远程执行与桥接架构', link: '/12-remote-bridge' },
-        ],
-      },
-      {
-        text: '实践指南',
-        items: [
-          { text: '十大工程启示与实战案例', link: '/13-engineering-insights' },
-          { text: '设计模式速查表', link: '/14-design-patterns' },
+          { text: '子代理与并行执行', link: '/12-sub-agents' },
+          { text: '搭建自己的 Agent 指南', link: '/13-build-agent' },
+          { text: '设计模式与最佳实践速查', link: '/14-design-patterns' },
         ],
       },
     ],
