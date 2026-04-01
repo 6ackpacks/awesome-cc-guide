@@ -152,4 +152,4 @@ Worktree 模式会：
 
 ---
 
-*相关笔记：[Hooks 钩子系统](./10-hooks.md) | [搭建自己的 Agent 指南](./13-build-agent.md) | [设计模式与最佳实践速查](./14-design-patterns.md)*
+*相关笔记：[10 - Hooks 钩子系统](./10-hooks-system.md) | [13 - 搭建自己的 Agent 指南](./13-build-your-agent.md) | [14 - 设计模式与最佳实践速查](./14-design-patterns.md)*

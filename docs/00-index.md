@@ -4,11 +4,21 @@
 
 | 编号 | 主题 | 核心关注点 |
 |------|------|-----------|
-| [目录与导航](./00-index.md) | 本文件 | 全局索引与概念速查 |
-| [系统提示词架构](./01-system-prompt.md) | System Prompt 六大模块 | 身份定义、工具清单、行为规范、安全红线、输出风格、记忆指令 |
-| [工具系统设计](./02-tool-system.md) | 工具 JSON Schema 与完整清单 | 每个工具的定义结构、关键约束、隐式优先级规则 |
-| [Agent Loop 循环机制](./03-agent-loop.md) | 核心运行循环 | tool_use 驱动的 while 循环、多轮示例、并行调用 |
-| [CLAUDE.md 项目记忆](./04-claude-md.md) | 项目级持久记忆 | 位置优先级、最佳实践、有无对比 |
+| [00 - 目录与导航](./00-index.md) | 本文件 | 全局索引与概念速查 |
+| [01 - 系统提示词架构](./01-system-prompt.md) | System Prompt 六大模块 | 身份定义、工具清单、行为规范、安全红线、输出风格、记忆指令 |
+| [02 - 工具系统设计](./02-tool-system.md) | 工具 JSON Schema 与完整清单 | 每个工具的定义结构、关键约束、隐式优先级规则 |
+| [03 - Agent Loop 循环机制](./03-agent-loop.md) | 核心运行循环 | tool_use 驱动的 while 循环、多轮示例、并行调用 |
+| [04 - CLAUDE.md 项目记忆](./04-claude-md.md) | 项目级持久记忆 | 位置优先级、最佳实践、有无对比 |
+| [05 - Memory 持久记忆系统](./05-memory-system.md) | auto memory 机制 | 四种记忆类型、存储格式、读写时机 |
+| [06 - 上下文管理与压缩](./06-context-management.md) | 上下文窗口管理 | 自动压缩、system-reminder、工具结果清理 |
+| [07 - 权限与安全模型](./07-permission-security.md) | 分层权限控制 | 三种执行模式、Git 安全协议、敏感文件保护 |
+| [08 - 沙箱与执行安全](./08-sandbox-security.md) | 执行层安全约束 | Bash 沙箱、超时控制、文件写入保护 |
+| [09 - Skills 技能系统](./09-skills-system.md) | 可插拔扩展机制 | SKILL.md 定义、内置技能、自定义技能 |
+| [10 - Hooks 钩子系统](./10-hooks-system.md) | 生命周期拦截机制 | PreToolUse/PostToolUse、settings.json 配置 |
+| [11 - MCP 协议集成](./11-mcp-integration.md) | 外部工具服务器集成 | MCP 协议、命名规范、配置方法 |
+| [12 - 子代理与并行执行](./12-sub-agents.md) | 多代理协作 | Agent 工具、子代理类型、并行策略、Worktree 隔离 |
+| [13 - 搭建自己的 Agent 指南](./13-build-your-agent.md) | 构建自定义 Agent | Agent 公式、Python SDK 实现、渐进路径 |
+| [14 - 设计模式与最佳实践速查](./14-design-patterns.md) | 架构模式总结 | 7 个核心设计模式速查 |
 
 ---
 
@@ -50,9 +60,9 @@
 
 ## 阅读建议
 
-1. 先读 [系统提示词架构](./01-system-prompt.md)，理解 Claude Code 的"大脑如何被初始化"
-2. 再读 [工具系统设计](./02-tool-system.md)，理解"它能做什么"
-3. 然后 [Agent Loop 循环机制](./03-agent-loop.md)，理解"它如何自主行动"
-4. 最后 [CLAUDE.md 项目记忆](./04-claude-md.md)，理解"如何让它记住你的项目"
+1. 先读 [01 - 系统提示词架构](./01-system-prompt.md)，理解 Claude Code 的"大脑如何被初始化"
+2. 再读 [02 - 工具系统设计](./02-tool-system.md)，理解"它能做什么"
+3. 然后 [03 - Agent Loop 循环机制](./03-agent-loop.md)，理解"它如何自主行动"
+4. 最后 [04 - CLAUDE.md 项目记忆](./04-claude-md.md)，理解"如何让它记住你的项目"
 
 *相关笔记：[系统提示词架构](./01-system-prompt.md) | [工具系统设计](./02-tool-system.md) | [Agent Loop 循环机制](./03-agent-loop.md) | [CLAUDE.md 项目记忆](./04-claude-md.md)*

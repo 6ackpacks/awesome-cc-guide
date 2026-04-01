@@ -31,7 +31,7 @@ features:
     link: /07-permission-security
   - title: 搭建自己的 Agent
     details: 从 10 行代码到完整 Agent 的渐进路径，附完整 Python 示例
-    link: /13-build-agent
+    link: /13-build-your-agent
   - title: 7 大设计模式速查
     details: JSON Schema 约束、Agent Loop、渐进信任、项目记忆、工具优先、红线规则、并行执行
     link: /14-design-patterns

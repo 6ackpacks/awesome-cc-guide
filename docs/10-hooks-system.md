@@ -142,4 +142,4 @@ Hooks 和 Skills 是互补的两层扩展：
 
 ---
 
-*相关笔记：[MCP 协议集成](./11-mcp.md) | [子代理与并行执行](./12-sub-agents.md) | [设计模式与最佳实践速查](./14-design-patterns.md)*
+*相关笔记：[11 - MCP 协议集成](./11-mcp-integration.md) | [12 - 子代理与并行执行](./12-sub-agents.md) | [14 - 设计模式与最佳实践速查](./14-design-patterns.md)*

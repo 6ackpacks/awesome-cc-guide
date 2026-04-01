@@ -255,4 +255,4 @@ results = await parallel_agents([
 
 ---
 
-*相关笔记：[Hooks 钩子系统](./10-hooks.md) | [MCP 协议集成](./11-mcp.md) | [子代理与并行执行](./12-sub-agents.md) | [搭建自己的 Agent 指南](./13-build-agent.md)*
+*相关笔记：[10 - Hooks 钩子系统](./10-hooks-system.md) | [11 - MCP 协议集成](./11-mcp-integration.md) | [12 - 子代理与并行执行](./12-sub-agents.md) | [13 - 搭建自己的 Agent 指南](./13-build-your-agent.md)*

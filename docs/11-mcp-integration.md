@@ -151,4 +151,4 @@ Claude Code 同时拥有**内置工具**和 **MCP 工具**：
 
 ---
 
-*相关笔记：[Hooks 钩子系统](./10-hooks.md) | [子代理与并行执行](./12-sub-agents.md) | [设计模式与最佳实践速查](./14-design-patterns.md)*
+*相关笔记：[10 - Hooks 钩子系统](./10-hooks-system.md) | [12 - 子代理与并行执行](./12-sub-agents.md) | [14 - 设计模式与最佳实践速查](./14-design-patterns.md)*

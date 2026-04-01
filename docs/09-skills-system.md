@@ -154,4 +154,4 @@ Skill 在执行时可以访问：
 
 Skill 本质上是一种结构化的 prompt 注入，它不改变 Agent 的能力边界，而是引导 Agent 以特定的流程和规范来完成任务。
 
-*相关笔记：[Memory 持久记忆系统](./05-memory-system.md) | [沙箱与执行安全](./08-sandbox-security.md)*
+*相关笔记：[05 - Memory 持久记忆系统](./05-memory-system.md) | [08 - 沙箱与执行安全](./08-sandbox-security.md)*

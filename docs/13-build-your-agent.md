@@ -324,4 +324,4 @@ while True:
 
 ---
 
-*相关笔记：[子代理与并行执行](./12-sub-agents.md) | [设计模式与最佳实践速查](./14-design-patterns.md) | [MCP 协议集成](./11-mcp.md)*
+*相关笔记：[12 - 子代理与并行执行](./12-sub-agents.md) | [14 - 设计模式与最佳实践速查](./14-design-patterns.md) | [11 - MCP 协议集成](./11-mcp-integration.md)*

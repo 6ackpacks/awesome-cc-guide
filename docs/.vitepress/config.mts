@@ -56,16 +56,16 @@ export default defineConfig({
       {
         text: '扩展机制',
         items: [
-          { text: 'Skills 技能系统', link: '/09-skills' },
-          { text: 'Hooks 钩子系统', link: '/10-hooks' },
-          { text: 'MCP 协议集成', link: '/11-mcp' },
+          { text: 'Skills 技能系统', link: '/09-skills-system' },
+          { text: 'Hooks 钩子系统', link: '/10-hooks-system' },
+          { text: 'MCP 协议集成', link: '/11-mcp-integration' },
         ],
       },
       {
         text: '高级主题',
         items: [
           { text: '子代理与并行执行', link: '/12-sub-agents' },
-          { text: '搭建自己的 Agent 指南', link: '/13-build-agent' },
+          { text: '搭建自己的 Agent 指南', link: '/13-build-your-agent' },
           { text: '设计模式与最佳实践速查', link: '/14-design-patterns' },
         ],
       },
