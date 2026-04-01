@@ -7,7 +7,7 @@
 ## 在线阅读
 
 <!-- 部署后替换为实际地址 -->
-访问文档站点：https://你的用户名.github.io/awesome-cc-guide/
+访问文档站点：https://6ackpacks.github.io/awesome-cc-guide/
 
 ## 内容目录
 

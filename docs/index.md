@@ -14,7 +14,7 @@ hero:
       link: /00-index
     - theme: alt
       text: GitHub
-      link: https://github.com/你的用户名/awesome-cc-guide
+      link: https://github.com/6ackpacks/awesome-cc-guide
 
 features:
   - title: 五层分层架构

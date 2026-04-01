@@ -19,7 +19,7 @@ export default defineConfig({
         text: '关于',
         items: [
           { text: '数据来源', link: 'https://github.com/instructkr/claw-code' },
-          { text: 'GitHub', link: 'https://github.com/你的用户名/awesome-cc-guide' },
+          { text: 'GitHub', link: 'https://github.com/6ackpacks/awesome-cc-guide' },
         ],
       },
     ],
@@ -78,7 +78,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/你的用户名/awesome-cc-guide' },
+      { icon: 'github', link: 'https://github.com/6ackpacks/awesome-cc-guide' },
     ],
 
     search: {
